@@ -1,0 +1,1434 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foot Predict AI | EPL Match Prediction</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+        :root {
+            --background: #0b291e;
+            --surface: #103729;
+            --surface-light: #164332;
+            --surface-dark: #071b14;
+            --border: rgba(255,255,255,.12);
+            --text: #f5f3e9;
+            --muted: #a5b9aa;
+            --orange: #ffb323;
+            --green: #a9ed4b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: min(100% - 40px, 1040px);
+            margin: auto;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            height: 70px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11,41,30,.95);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--orange);
+            color: var(--background);
+            font-size: 18px;
+        }
+
+        .brand span {
+            color: var(--orange);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--orange);
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-family: 'DM Mono', monospace;
+            font-size: 10px;
+            color: var(--green);
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--green);
+            box-shadow: 0 0 10px var(--green);
+        }
+
+        /* HERO */
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.15fr .85fr;
+            gap: 40px;
+            align-items: center;
+            padding: 75px 0 85px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            border: 1px solid rgba(255,179,35,.5);
+            color: var(--orange);
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-family: 'DM Mono', monospace;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 65px);
+            line-height: 1.06;
+            letter-spacing: -3px;
+            font-weight: 900;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: var(--orange);
+        }
+
+        .hero-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            max-width: 450px;
+        }
+
+        .primary-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 25px;
+            padding: 13px 20px;
+            background: var(--orange);
+            color: var(--surface-dark);
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .primary-button:hover {
+            background: #ffd06a;
+            transform: translateY(-2px);
+        }
+
+        /* EPL LOGO CARD */
+
+        .hero-match {
+            background: var(--surface-dark);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-match::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(169,237,75,.08);
+            filter: blur(50px);
+            top: -70px;
+            right: -30px;
+        }
+
+        .hero-match-header {
+            display: flex;
+            justify-content: space-between;
+            font-family: 'DM Mono', monospace;
+            color: var(--muted);
+            font-size: 9px;
+            position: relative;
+        }
+
+        .epl-logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 0 10px;
+            position: relative;
+        }
+
+        .epl-logo {
+            width: 125px;
+            height: 125px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 20px rgba(255,179,35,.15));
+            transition: transform .3s ease;
+        }
+
+        .epl-logo:hover {
+            transform: scale(1.08);
+        }
+
+        .epl-title {
+            text-align: center;
+            margin-top: 8px;
+            position: relative;
+        }
+
+        .epl-title h2 {
+            font-size: 19px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .epl-title p {
+            color: var(--orange);
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 1px;
+            margin-top: 8px;
+        }
+
+        .hero-match-footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 25px;
+            position: relative;
+        }
+
+        /* SECTION */
+
+        .section {
+            padding-bottom: 70px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 20px;
+            gap: 15px;
+        }
+
+        .section-heading h2 {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: -.7px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .section-label {
+            color: var(--green);
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .mono {
+            font-family: 'DM Mono', monospace;
+            color: var(--muted);
+            font-size: 9px;
+        }
+
+        /* STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 115px;
+        }
+
+        .stat-card.highlight {
+            background: var(--orange);
+            color: var(--surface-dark);
+            border-color: var(--orange);
+        }
+
+        .stat-card .stat-title {
+            font-size: 10px;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .stat-card.highlight .stat-title {
+            color: #62430b;
+        }
+
+        .stat-card h3 {
+            font-size: 23px;
+            font-weight: 900;
+            margin-bottom: 7px;
+        }
+
+        .stat-card p {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        .stat-card.highlight p {
+            color: #62430b;
+        }
+
+        /* PREDICTION FORM */
+
+        .prediction-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 30px;
+        }
+
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .form-header span {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            color: var(--muted);
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: 1fr 55px 1fr;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .team-field {
+            text-align: center;
+        }
+
+        .team-field label {
+            display: block;
+            color: var(--green);
+            font-size: 10px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .team-logo-box {
+            width: 100%;
+            height: 110px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 15px;
+            background: rgba(0,0,0,.13);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .team-logo-box img {
+            width: 75px;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        .team-logo-placeholder {
+            font-size: 35px;
+        }
+
+        .team-select {
+            width: 100%;
+            padding: 13px 12px;
+            background: var(--surface-dark);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 11px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .team-select:focus {
+            border-color: var(--orange);
+        }
+
+        .team-select option {
+            background: var(--surface-dark);
+            color: var(--text);
+        }
+
+        .vs {
+            width: 43px;
+            height: 43px;
+            background: rgba(255,179,35,.13);
+            color: var(--orange);
+            border: 1px solid rgba(255,179,35,.25);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-weight: 900;
+            font-size: 12px;
+            margin-top: 25px;
+        }
+
+        .form-action {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .predict-button {
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            background: var(--orange);
+            color: var(--surface-dark);
+            font-family: inherit;
+            font-weight: 900;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .predict-button:hover {
+            background: #ffd06a;
+            transform: translateY(-2px);
+        }
+
+        .predict-button:disabled {
+            opacity: .7;
+            cursor: wait;
+            transform: none;
+        }
+
+        .form-note {
+            color: var(--muted);
+            font-size: 10px;
+            margin-top: 13px;
+        }
+
+        /* RESULT */
+
+        .result-section {
+            margin-top: 45px;
+        }
+
+        .empty-result {
+            background: var(--surface);
+            border: 1px dashed rgba(255,255,255,.22);
+            border-radius: 13px;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .empty-result-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .empty-result h3 {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .empty-result p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .result-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 25px;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .result-header span {
+            color: var(--muted);
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+        }
+
+        .result-teams {
+            display: grid;
+            grid-template-columns: 1fr 50px 1fr;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .result-team img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .result-team h3 {
+            font-size: 13px;
+        }
+
+        .result-team p {
+            font-family: 'DM Mono', monospace;
+            color: var(--muted);
+            font-size: 9px;
+            margin-top: 5px;
+        }
+
+        .result-vs {
+            font-size: 12px;
+            color: var(--orange);
+            font-weight: 900;
+        }
+
+        .prediction-result {
+            text-align: center;
+            background: rgba(169,237,75,.07);
+            border: 1px solid rgba(169,237,75,.2);
+            border-radius: 12px;
+            padding: 25px 15px;
+            margin: 25px 0;
+        }
+
+        .prediction-result h2 {
+            font-size: 28px;
+            color: var(--green);
+            font-weight: 900;
+            margin: 10px 0;
+        }
+
+        .prediction-result p {
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .probability-section {
+            max-width: 650px;
+            margin: 25px auto 0;
+        }
+
+        .probability-section h3 {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .probability-item {
+            margin-bottom: 17px;
+        }
+
+        .probability-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            margin-bottom: 8px;
+        }
+
+        .probability-info strong {
+            color: var(--green);
+        }
+
+        .probability-track {
+            height: 9px;
+            background: rgba(255,255,255,.08);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .probability-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #75b92c, #b5f45c);
+            border-radius: 20px;
+            transition: width .8s ease;
+        }
+
+        .error-box {
+            background: rgba(255,80,80,.1);
+            border: 1px solid rgba(255,80,80,.3);
+            border-radius: 10px;
+            padding: 15px;
+            color: #ffaaaa;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        footer h3 {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 700px) {
+            .nav-links {
+                gap: 12px;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            .system-status {
+                display: none;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 50px 0 60px;
+                gap: 30px;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .prediction-card {
+                padding: 18px;
+            }
+
+            .teams-grid {
+                grid-template-columns: 1fr 35px 1fr;
+                gap: 7px;
+            }
+
+            .team-logo-box {
+                height: 85px;
+            }
+
+            .team-logo-box img {
+                width: 55px;
+                height: 55px;
+            }
+
+            .vs {
+                width: 32px;
+                height: 32px;
+                font-size: 10px;
+            }
+
+            .team-select {
+                font-size: 10px;
+                padding: 11px 5px;
+            }
+
+            .section-heading h2 {
+                font-size: 19px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                width: min(100% - 24px, 1040px);
+            }
+
+            .brand {
+                font-size: 14px;
+            }
+
+            .nav-links {
+                gap: 8px;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .stats-grid {
+                gap: 8px;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+        <div class="container nav-content">
+
+            <div class="brand">
+                <div class="brand-icon">⚽</div>
+                Foot Predict <span>AI</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="#dashboard" class="active">Dashboard</a>
+                <a href="#prediction">Prediksi</a>
+                <a href="#statistics">Statistik</a>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                SISTEM AKTIF
+            </div>
+
+        </div>
+    </nav>
+
+
+    <main class="container" id="dashboard">
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    MACHINE LEARNING ANALYSIS
+                </div>
+
+                <h1>
+                    Tebak laga.<br>
+                    <span>Pahami</span><br>
+                    pertandingannya.
+                </h1>
+
+                <p class="hero-description">
+                    Analisis dan prediksi hasil pertandingan English Premier League
+                    berdasarkan performa historis tim menggunakan teknologi
+                    Machine Learning.
+                </p>
+
+                <a href="#prediction" class="primary-button">
+                    Mulai prediksi <span>→</span>
+                </a>
+
+            </div>
+
+
+            <!-- PREMIER LEAGUE LOGO -->
+
+            <div class="hero-match">
+
+                <div class="hero-match-header">
+                    <span>ENGLISH PREMIER LEAGUE</span>
+                    <span>EST. 1992</span>
+                </div>
+
+                <div class="epl-logo-container">
+
+                    <img
+                        src="https://upload.wikimedia.org/wikipedia/en/f/f2/Premier_League_Logo.svg"
+                        alt="Premier League Logo"
+                        class="epl-logo"
+                        onerror="this.style.display='none'; document.getElementById('epl-fallback').style.display='block';"
+                    >
+
+                    <div id="epl-fallback"
+                         style="display:none; font-size:65px;">
+                        🦁
+                    </div>
+
+                </div>
+
+                <div class="epl-title">
+                    <h2>PREMIER LEAGUE</h2>
+                    <p>THE HOME OF ENGLISH FOOTBALL</p>
+                </div>
+
+                <div class="hero-match-footer">
+                    FOOTBALL DATA ANALYTICS
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="section" id="statistics">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">OVERVIEW</span>
+                    <h2>Ringkasan Model</h2>
+                    <p>Data historis yang digunakan untuk melatih model prediksi.</p>
+                </div>
+
+                <span class="mono">MODEL INFORMATION ↗</span>
+
+            </div>
+
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-title">Total pertandingan</div>
+                    <h3>1.900</h3>
+                    <p>Data historis EPL</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-title">Musim</div>
+                    <h3>5</h3>
+                    <p>2021/22 – 2025/26</p>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-title">Model terbaik</div>
+                    <h3 style="font-size:16px;">Logistic Regression</h3>
+                    <p>Model klasifikasi hasil</p>
+                </div>
+
+                <div class="stat-card highlight">
+                    <div class="stat-title">Akurasi evaluasi</div>
+                    <h3>38,16%</h3>
+                    <p>Hasil evaluasi model</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MATCH PREDICTION -->
+
+        <section class="section" id="prediction">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-label">MATCH ANALYSIS</span>
+                    <h2>Prediksi Pertandingan</h2>
+                    <p>Pilih tim tuan rumah dan tim tamu, lalu lihat peluang tiap hasil.</p>
+                </div>
+
+                <span class="mono">AI PREDICTION</span>
+
+            </div>
+
+
+            {% if error %}
+            <div class="error-box">
+                ⚠ {{ error }}
+            </div>
+            {% endif %}
+
+
+            <div class="prediction-card">
+
+                <div class="form-header">
+                    <span>⚽ HOME TEAM</span>
+                    <span>AWAY TEAM ⚽</span>
+                </div>
+
+
+                <form method="POST" action="/" id="prediction-form">
+
+                    <div class="teams-grid">
+
+                        <!-- HOME TEAM -->
+
+                        <div class="team-field">
+
+                            <label>TUAN RUMAH</label>
+
+                            <div class="team-logo-box">
+
+                                <img
+                                    id="home-logo"
+                                    src=""
+                                    alt="Logo tim kandang"
+                                    style="display:none;"
+                                >
+
+                                <span id="home-placeholder"
+                                      class="team-logo-placeholder">
+                                    🏠
+                                </span>
+
+                            </div>
+
+                            <select
+                                class="team-select"
+                                id="home-team"
+                                name="home_team"
+                                required
+                            >
+
+                                <option value="">Pilih Tim Kandang</option>
+
+                                {% for team in teams %}
+                                <option value="{{ team }}"
+                                    {% if selected_home == team %}selected{% endif %}>
+                                    {{ team }}
+                                </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- VS -->
+
+                        <div class="vs">VS</div>
+
+
+                        <!-- AWAY TEAM -->
+
+                        <div class="team-field">
+
+                            <label>TIM TAMU</label>
+
+                            <div class="team-logo-box">
+
+                                <img
+                                    id="away-logo"
+                                    src=""
+                                    alt="Logo tim tandang"
+                                    style="display:none;"
+                                >
+
+                                <span id="away-placeholder"
+                                      class="team-logo-placeholder">
+                                    ✈️
+                                </span>
+
+                            </div>
+
+                            <select
+                                class="team-select"
+                                id="away-team"
+                                name="away_team"
+                                required
+                            >
+
+                                <option value="">Pilih Tim Tamu</option>
+
+                                {% for team in teams %}
+                                <option value="{{ team }}"
+                                    {% if selected_away == team %}selected{% endif %}>
+                                    {{ team }}
+                                </option>
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-action">
+
+                        <button
+                            type="submit"
+                            class="predict-button"
+                            id="predict-button"
+                        >
+                            ✦ Prediksi Hasil Pertandingan →
+                        </button>
+
+                        <p class="form-note">
+                            Prediksi dibuat berdasarkan performa historis dan model Machine Learning.
+                        </p>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- PREDICTION RESULT -->
+
+            <section class="result-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-label">AI INSIGHT</span>
+                        <h2>Hasil Prediksi</h2>
+                        <p>Analisis hasil pertandingan berdasarkan model Machine Learning.</p>
+                    </div>
+
+                </div>
+
+
+                {% if prediction %}
+
+                <div class="result-card">
+
+                    <div class="result-header">
+                        <span>HASIL ANALISIS AI</span>
+                        <span>PRE-MATCH PREDICTION</span>
+                    </div>
+
+
+                    <div class="result-teams">
+
+                        <div class="result-team">
+
+                            <img
+                                id="result-home-logo"
+                                src=""
+                                alt="{{ selected_home }}"
+                            >
+
+                            <h3>{{ selected_home }}</h3>
+                            <p>TIM KANDANG</p>
+
+                        </div>
+
+
+                        <div class="result-vs">VS</div>
+
+
+                        <div class="result-team">
+
+                            <img
+                                id="result-away-logo"
+                                src=""
+                                alt="{{ selected_away }}"
+                            >
+
+                            <h3>{{ selected_away }}</h3>
+                            <p>TIM TAMU</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="prediction-result">
+
+                        <span class="section-label">PREDIKSI MODEL</span>
+
+                        <h2>
+                            {% if prediction == "Home Win" %}
+                                🏆 Home Win
+                            {% elif prediction == "Draw" %}
+                                🤝 Draw
+                            {% elif prediction == "Away Win" %}
+                                🏆 Away Win
+                            {% else %}
+                                {{ prediction }}
+                            {% endif %}
+                        </h2>
+
+                        <p>
+                            Hasil yang paling mungkin berdasarkan analisis model.
+                        </p>
+
+                    </div>
+
+
+                    <div class="probability-section">
+
+                        <h3>Probabilitas Setiap Hasil</h3>
+
+                        {% for label, value in probabilities.items() %}
+
+                        <div class="probability-item">
+
+                            <div class="probability-info">
+                                <span>{{ label }}</span>
+                                <strong>{{ value }}%</strong>
+                            </div>
+
+                            <div class="probability-track">
+
+                                <div
+                                    class="probability-fill"
+                                    data-value="{{ value }}"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+
+                {% else %}
+
+                <div class="empty-result">
+
+                    <div class="empty-result-icon">📈</div>
+
+                    <h3>Belum ada prediksi</h3>
+
+                    <p>
+                        Pilih dua tim berbeda lalu tekan tombol
+                        Prediksi Hasil Pertandingan untuk melihat analisis AI.
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </section>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="container">
+
+            <h3>⚽ FOOT PREDICT AI</h3>
+
+            <p>
+                English Premier League Match Prediction System<br>
+                Powered by Machine Learning | 2026
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // ID klub ESPN untuk menampilkan logo tim.
+
+        const teamLogos = {
+
+            "Arsenal": "359",
+            "Aston Villa": "362",
+            "Bournemouth": "349",
+            "Brentford": "337",
+            "Brighton": "331",
+            "Burnley": "379",
+            "Chelsea": "363",
+            "Crystal Palace": "384",
+            "Everton": "368",
+            "Fulham": "370",
+            "Leeds": "357",
+            "Leicester": "375",
+            "Liverpool": "364",
+            "Luton": "389",
+            "Manchester City": "382",
+            "Man City": "382",
+            "Manchester United": "360",
+            "Man United": "360",
+            "Newcastle": "361",
+            "Newcastle United": "361",
+            "Nottingham Forest": "393",
+            "Sheffield United": "398",
+            "Southampton": "376",
+            "Sunderland": "366",
+            "Tottenham": "367",
+            "Tottenham Hotspur": "367",
+            "West Ham": "371",
+            "Wolverhampton Wanderers": "380",
+            "Wolves": "380"
+        };
+
+
+        // Mengambil URL logo berdasarkan nama klub.
+
+        function getTeamLogo(teamName) {
+
+            const teamId = teamLogos[teamName];
+
+            if (!teamId) {
+                return null;
+            }
+
+            return `https://a.espncdn.com/i/teamlogos/soccer/500/${teamId}.png`;
+        }
+
+
+        // Memperbarui logo pada pilihan tim.
+
+        function updateTeamLogo(selectId, imageId, placeholderId) {
+
+            const select = document.getElementById(selectId);
+            const image = document.getElementById(imageId);
+            const placeholder = document.getElementById(placeholderId);
+
+            if (!select || !image || !placeholder) {
+                return;
+            }
+
+            const teamName = select.value;
+            const logo = getTeamLogo(teamName);
+
+            if (logo) {
+
+                image.src = logo;
+                image.style.display = "block";
+                placeholder.style.display = "none";
+
+                image.onerror = function() {
+                    image.style.display = "none";
+                    placeholder.style.display = "block";
+                };
+
+            } else {
+
+                image.style.display = "none";
+                placeholder.style.display = "block";
+
+            }
+
+        }
+
+
+        // Memperbarui logo pada hasil prediksi.
+
+        function updateResultLogo(teamName, imageId) {
+
+            const image = document.getElementById(imageId);
+
+            if (!image) {
+                return;
+            }
+
+            const logo = getTeamLogo(teamName);
+
+            if (logo) {
+
+                image.src = logo;
+                image.style.display = "inline-block";
+
+                image.onerror = function() {
+                    image.style.display = "none";
+                };
+
+            } else {
+
+                image.style.display = "none";
+
+            }
+
+        }
+
+
+        // Event ketika pilihan tim kandang berubah.
+
+        document.getElementById("home-team").addEventListener(
+            "change",
+            function() {
+
+                updateTeamLogo(
+                    "home-team",
+                    "home-logo",
+                    "home-placeholder"
+                );
+
+            }
+        );
+
+
+        // Event ketika pilihan tim tandang berubah.
+
+        document.getElementById("away-team").addEventListener(
+            "change",
+            function() {
+
+                updateTeamLogo(
+                    "away-team",
+                    "away-logo",
+                    "away-placeholder"
+                );
+
+            }
+        );
+
+
+        // Memuat logo pilihan awal.
+
+        updateTeamLogo(
+            "home-team",
+            "home-logo",
+            "home-placeholder"
+        );
+
+        updateTeamLogo(
+            "away-team",
+            "away-logo",
+            "away-placeholder"
+        );
+
+
+        // Memuat logo pada hasil prediksi.
+        // Nama tim diambil dari atribut alt gambar, bukan sintaks Jinja di JS.
+
+        const resultHomeImage = document.getElementById("result-home-logo");
+        const resultAwayImage = document.getElementById("result-away-logo");
+
+        if (resultHomeImage) {
+            updateResultLogo(
+                resultHomeImage.alt,
+                "result-home-logo"
+            );
+        }
+
+        if (resultAwayImage) {
+            updateResultLogo(
+                resultAwayImage.alt,
+                "result-away-logo"
+            );
+        }
+
+
+        // Mengatur lebar progress bar probabilitas.
+
+        document.querySelectorAll(".probability-fill").forEach(function(bar) {
+
+            const value = Number(bar.dataset.value);
+
+            if (!Number.isNaN(value)) {
+                const safeValue = Math.max(0, Math.min(100, value));
+                bar.style.width = `${safeValue}%`;
+            }
+
+        });
+
+
+        // Validasi pilihan tim sebelum form dikirim.
+
+        document.getElementById("prediction-form").addEventListener(
+            "submit",
+            function(event) {
+
+                const home = document.getElementById("home-team").value;
+                const away = document.getElementById("away-team").value;
+
+                if (home && away && home === away) {
+
+                    event.preventDefault();
+
+                    alert("Silakan pilih dua tim yang berbeda!");
+
+                } else {
+
+                    const button = document.getElementById("predict-button");
+
+                    button.innerHTML = "⏳ Sedang menganalisis...";
+                    button.disabled = true;
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
