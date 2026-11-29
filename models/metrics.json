@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-11-29T05:57:39",
+  "dataset": {
+    "rows": 1900,
+    "train_rows": 1520,
+    "test_rows": 380,
+    "train_start": "2021-08-13",
+    "train_end": "2025-05-25",
+    "test_start": "2025-08-15",
+    "test_end": "2026-05-24",
+    "class_distribution": {
+      "H": 839,
+      "A": 607,
+      "D": 454
+    }
+  },
+  "holdout_metrics": {
+    "Logistic Regression": {
+      "accuracy": 0.39210526315789473,
+      "precision_macro": 0.3941897409639345,
+      "recall_macro": 0.3874664700688093,
+      "f1_macro": 0.38644781144781143,
+      "log_loss": 1.2075922357115985,
+      "brier": 0.7126800231039935
+    },
+    "Random Forest": {
+      "accuracy": 0.4631578947368421,
+      "precision_macro": 0.4333148763381322,
+      "recall_macro": 0.4233018443544759,
+      "f1_macro": 0.38868685871733194,
+      "log_loss": 1.0426191821730983,
+      "brier": 0.6291931780521269
+    },
+    "Hist Gradient Boosting": {
+      "accuracy": 0.4473684210526316,
+      "precision_macro": 0.3395984012181195,
+      "recall_macro": 0.3988728944869296,
+      "f1_macro": 0.34965277777777776,
+      "log_loss": 1.0748234992918653,
+      "brier": 0.6461353969817377
+    }
+  },
+  "cross_validation": {
+    "Logistic Regression": {
+      "accuracy": {
+        "mean": 0.4711462450592886,
+        "std": 0.03556433795795098
+      },
+      "precision_macro": {
+        "mean": 0.4313397455407853,
+        "std": 0.034695592714907866
+      },
+      "recall_macro": {
+        "mean": 0.42650133325961115,
+        "std": 0.03748625170709586
+      },
+      "f1_macro": {
+        "mean": 0.4222723520712526,
+        "std": 0.040118836301331826
+      },
+      "log_loss": {
+        "mean": 1.137686097930976,
+        "std": 0.08366626168296473
+      },
+      "brier": {
+        "mean": 0.6511231176668671,
+        "std": 0.040804806650379194
+      }
+    },
+    "Random Forest": {
+      "accuracy": {
+        "mean": 0.5462450592885375,
+        "std": 0.022692015959537248
+      },
+      "precision_macro": {
+        "mean": 0.49066107510277146,
+        "std": 0.02629364934825101
+      },
+      "recall_macro": {
+        "mean": 0.4828031285914326,
+        "std": 0.013906011531468506
+      },
+      "f1_macro": {
+        "mean": 0.45705244312399973,
+        "std": 0.006043255378129116
+      },
+      "log_loss": {
+        "mean": 0.9904169814159438,
+        "std": 0.02355408972118427
+      },
+      "brier": {
+        "mean": 0.59007626943349,
+        "std": 0.01642481028948225
+      }
+    },
+    "Hist Gradient Boosting": {
+      "accuracy": {
+        "mean": 0.5138339920948616,
+        "std": 0.020154227326453694
+      },
+      "precision_macro": {
+        "mean": 0.4220911019339167,
+        "std": 0.02515088084234415
+      },
+      "recall_macro": {
+        "mean": 0.43579057419943884,
+        "std": 0.011380943679070266
+      },
+      "f1_macro": {
+        "mean": 0.4074540563152209,
+        "std": 0.013854833235649098
+      },
+      "log_loss": {
+        "mean": 1.031164498250489,
+        "std": 0.026632211829747877
+      },
+      "brier": {
+        "mean": 0.6131184954566014,
+        "std": 0.015345336895986066
+      }
+    }
+  },
+  "baselines": {
+    "majority_class": {
+      "label": "H",
+      "accuracy": 0.4263157894736842
+    },
+    "always_home": {
+      "label": "H",
+      "accuracy": 0.4263157894736842
+    }
+  },
+  "best_model": "Random Forest",
+  "calibration": {
+    "applied": false,
+    "raw_log_loss": 1.0426191821730983,
+    "calibrated_log_loss": 1.0431735421912325
+  },
+  "top_features": [
+    {
+      "feature": "elo_diff",
+      "importance": 0.024802418381715496
+    },
+    {
+      "feature": "away_sos_5",
+      "importance": 0.015562960142095706
+    },
+    {
+      "feature": "home_conversion_5",
+      "importance": 0.012501062801884
+    },
+    {
+      "feature": "home_shots_5",
+      "importance": 0.009673530662572405
+    },
+    {
+      "feature": "h2h_avg_gd",
+      "importance": 0.009327149418720126
+    },
+    {
+      "feature": "home_form_pts_10",
+      "importance": 0.008672574797142008
+    },
+    {
+      "feature": "home_home_pts_5",
+      "importance": 0.00820766955435781
+    },
+    {
+      "feature": "away_matches_played",
+      "importance": 0.006517276138283223
+    },
+    {
+      "feature": "home_sos_5",
+      "importance": 0.006495072637177524
+    },
+    {
+      "feature": "home_form_pts_5",
+      "importance": 0.006384640722281043
+    },
+    {
+      "feature": "home_elo",
+      "importance": 0.006292686063909337
+    },
+    {
+      "feature": "away_rest_days",
+      "importance": 0.005926652509695174
+    },
+    {
+      "feature": "home_xg_5",
+      "importance": 0.005590448926781189
+    },
+    {
+      "feature": "away_home_pts_5",
+      "importance": 0.005333549521841297
+    },
+    {
+      "feature": "away_away_pts_5",
+      "importance": 0.005221781972957839
+    }
+  ],
+  "feature_count": 51
+}

@@ -628,6 +628,184 @@
             transition: width .8s ease;
         }
 
+        .factor-section {
+            max-width: 650px;
+            margin: 30px auto 0;
+            border-top: 1px solid var(--border);
+            padding-top: 22px;
+        }
+
+        .factor-section h3 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .factor-note {
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 16px;
+        }
+
+        .factor-item {
+            margin-bottom: 12px;
+        }
+
+        .factor-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .factor-info strong {
+            color: var(--orange);
+            font-family: 'DM Mono', monospace;
+        }
+
+        .factor-track {
+            height: 7px;
+            background: rgba(255,255,255,.08);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .factor-fill {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, #d98f0f, #ffcf6a);
+            border-radius: 20px;
+            transition: width .8s ease;
+        }
+
+        .model-disclaimer {
+            max-width: 650px;
+            margin: 22px auto 0;
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .explain-section,
+        .whatif-section {
+            max-width: 650px;
+            margin: 30px auto 0;
+            border-top: 1px solid var(--border);
+            padding-top: 22px;
+        }
+
+        .explain-section h3,
+        .whatif-section h3 {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .explain-item {
+            margin-bottom: 12px;
+        }
+
+        .explain-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .explain-info strong {
+            font-family: 'DM Mono', monospace;
+        }
+
+        .explain-item[data-direction="support"] .explain-info strong {
+            color: var(--green);
+        }
+
+        .explain-item[data-direction="oppose"] .explain-info strong {
+            color: #ff9b7a;
+        }
+
+        .explain-track {
+            height: 7px;
+            background: rgba(255,255,255,.08);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .explain-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 20px;
+            transition: width .6s ease;
+        }
+
+        .explain-item[data-direction="support"] .explain-fill {
+            background: linear-gradient(90deg, #75b92c, #b5f45c);
+        }
+
+        .explain-item[data-direction="oppose"] .explain-fill {
+            background: linear-gradient(90deg, #b0472c, #ff9b7a);
+        }
+
+        .whatif-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px 20px;
+            margin-top: 12px;
+        }
+
+        .whatif-control {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .whatif-control strong {
+            color: var(--orange);
+            font-family: 'DM Mono', monospace;
+        }
+
+        .whatif-control input[type="range"] {
+            width: 100%;
+            accent-color: var(--orange);
+            cursor: pointer;
+        }
+
+        .whatif-action {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .whatif-button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 8px;
+            background: var(--orange);
+            color: var(--surface-dark);
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 11px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .whatif-button:hover {
+            background: #ffd06a;
+        }
+
+        .whatif-button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        @media (max-width: 700px) {
+            .whatif-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .error-box {
             background: rgba(255,80,80,.1);
             border: 1px solid rgba(255,80,80,.3);
@@ -764,6 +942,7 @@
                 <a href="#dashboard" class="active">Dashboard</a>
                 <a href="#prediction">Prediksi</a>
                 <a href="#statistics">Statistik</a>
+                <a href="/simulator">Simulator</a>
             </div>
 
             <div class="system-status">
@@ -854,7 +1033,7 @@
                 <div>
                     <span class="section-label">OVERVIEW</span>
                     <h2>Ringkasan Model</h2>
-                    <p>Data historis yang digunakan untuk melatih model prediksi.</p>
+                    <p>Data historis untuk melatih model. F1-macro {{ model_stats.f1_macro }}% • Log loss {{ model_stats.log_loss }}.</p>
                 </div>
 
                 <span class="mono">MODEL INFORMATION ↗</span>
@@ -866,26 +1045,26 @@
 
                 <div class="stat-card">
                     <div class="stat-title">Total pertandingan</div>
-                    <h3>1.900</h3>
+                    <h3>{{ "{:,}".format(model_stats.rows).replace(",", ".") }}</h3>
                     <p>Data historis EPL</p>
                 </div>
 
                 <div class="stat-card">
                     <div class="stat-title">Musim</div>
-                    <h3>5</h3>
+                    <h3>{{ model_stats.seasons }}</h3>
                     <p>2021/22 – 2025/26</p>
                 </div>
 
                 <div class="stat-card">
                     <div class="stat-title">Model terbaik</div>
-                    <h3 style="font-size:16px;">Logistic Regression</h3>
-                    <p>Model klasifikasi hasil</p>
+                    <h3 style="font-size:16px;">{{ model_stats.best_model }}</h3>
+                    <p>Dipilih via CV time-series</p>
                 </div>
 
                 <div class="stat-card highlight">
-                    <div class="stat-title">Akurasi evaluasi</div>
-                    <h3>38,16%</h3>
-                    <p>Hasil evaluasi model</p>
+                    <div class="stat-title">Akurasi holdout</div>
+                    <h3>{{ model_stats.accuracy }}%</h3>
+                    <p>Baseline naif {{ model_stats.baseline_accuracy }}%</p>
                 </div>
 
             </div>
@@ -1107,7 +1286,7 @@
 
                         <span class="section-label">PREDIKSI MODEL</span>
 
-                        <h2>
+                        <h2 id="prediction-label">
                             {% if prediction == "Home Win" %}
                                 🏆 Home Win
                             {% elif prediction == "Draw" %}
@@ -1123,6 +1302,11 @@
                             Hasil yang paling mungkin berdasarkan analisis model.
                         </p>
 
+                        <p style="margin-top:10px;">
+                            Tingkat keyakinan model:
+                            <strong id="confidence-value" style="color:var(--orange);">{{ confidence }}%</strong>
+                        </p>
+
                     </div>
 
 
@@ -1132,11 +1316,11 @@
 
                         {% for label, value in probabilities.items() %}
 
-                        <div class="probability-item">
+                        <div class="probability-item" data-result="{{ label }}">
 
                             <div class="probability-info">
                                 <span>{{ label }}</span>
-                                <strong>{{ value }}%</strong>
+                                <strong class="probability-value">{{ value }}%</strong>
                             </div>
 
                             <div class="probability-track">
@@ -1153,6 +1337,94 @@
                         {% endfor %}
 
                     </div>
+
+                    {% if explanation %}
+                    <div class="explain-section">
+                        <h3>Mengapa prediksi ini?</h3>
+                        <p class="factor-note">
+                            Kontribusi fitur (local ablation) terhadap kelas
+                            <strong>{{ prediction }}</strong>. Positif mendorong,
+                            negatif menahan.
+                        </p>
+                        <div id="explanation-list">
+                            {% for item in explanation %}
+                            <div class="explain-item" data-direction="{{ item.direction }}">
+                                <div class="explain-info">
+                                    <span>{{ item.label }}</span>
+                                    <strong>
+                                        {% if item.delta > 0 %}+{% endif %}{{ item.delta }} pp
+                                    </strong>
+                                </div>
+                                <div class="explain-track">
+                                    <div class="explain-fill" data-value="{{ item.relative }}"></div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if what_if_controls %}
+                    <div class="whatif-section">
+                        <h3>What-if: Ubah Skenario</h3>
+                        <p class="factor-note">
+                            Geser nilai lalu klik Hitung Ulang untuk melihat
+                            perubahan probabilitas dan faktor.
+                        </p>
+                        <div class="whatif-grid">
+                            {% for control in what_if_controls %}
+                            <label class="whatif-control">
+                                <span>
+                                    {{ control.label }}:
+                                    <strong data-output="{{ control.name }}">{{ control.value }}</strong>
+                                </span>
+                                <input
+                                    type="range"
+                                    data-feature="{{ control.name }}"
+                                    min="{{ control.min }}"
+                                    max="{{ control.max }}"
+                                    step="{{ control.step }}"
+                                    value="{{ control.value }}"
+                                >
+                            </label>
+                            {% endfor %}
+                        </div>
+                        <div class="whatif-action">
+                            <button type="button" class="whatif-button" id="whatif-button">
+                                Hitung Ulang
+                            </button>
+                            <span class="factor-note" id="whatif-status"></span>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    {% if top_factors %}
+                    <div class="factor-section">
+                        <h3>Faktor Paling Berpengaruh</h3>
+                        <p class="factor-note">
+                            Permutation importance pada data uji. Semakin tinggi,
+                            semakin besar pengaruhnya terhadap prediksi.
+                        </p>
+                        {% for factor in top_factors %}
+                        <div class="factor-item">
+                            <div class="factor-info">
+                                <span>{{ factor.label }}</span>
+                                <strong>{{ factor.importance }}</strong>
+                            </div>
+                            <div class="factor-track">
+                                <div class="factor-fill" data-value="{{ factor.relative }}"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <p class="model-disclaimer">
+                        Catatan metodologis: sepak bola sulit diprediksi. Model
+                        mengklasifikasi hasil dari pola historis dan tidak menjamin
+                        hasil laga. Akurasi holdout {{ model_stats.accuracy }}%
+                        versus baseline naif {{ model_stats.baseline_accuracy }}%.
+                    </p>
 
                 </div>
 
@@ -1399,6 +1671,160 @@
             }
 
         });
+
+
+        document.querySelectorAll(".factor-fill").forEach(function(bar) {
+
+            const value = Number(bar.dataset.value);
+
+            if (!Number.isNaN(value)) {
+                const safeValue = Math.max(0, Math.min(100, value));
+                bar.style.width = `${safeValue}%`;
+            }
+
+        });
+
+
+        document.querySelectorAll(".explain-fill").forEach(function(bar) {
+
+            const value = Number(bar.dataset.value);
+
+            if (!Number.isNaN(value)) {
+                const safeValue = Math.max(0, Math.min(100, value));
+                bar.style.width = `${safeValue}%`;
+            }
+
+        });
+
+
+        const whatIfButton = document.getElementById("whatif-button");
+
+        if (whatIfButton) {
+
+            const selectedHome = {{ selected_home | tojson }};
+            const selectedAway = {{ selected_away | tojson }};
+
+            const sliderInputs = document.querySelectorAll("input[data-feature]");
+
+            sliderInputs.forEach(function(input) {
+
+                input.addEventListener("input", function() {
+
+                    const output = document.querySelector(
+                        `[data-output="${input.dataset.feature}"]`
+                    );
+
+                    if (output) {
+                        output.textContent = input.value;
+                    }
+
+                });
+
+            });
+
+            whatIfButton.addEventListener("click", async function() {
+
+                const overrides = {};
+
+                sliderInputs.forEach(function(input) {
+                    overrides[input.dataset.feature] = Number(input.value);
+                });
+
+                whatIfButton.disabled = true;
+
+                const status = document.getElementById("whatif-status");
+
+                if (status) {
+                    status.textContent = "Menghitung...";
+                }
+
+                try {
+
+                    const response = await fetch("/api/what-if", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            home_team: selectedHome,
+                            away_team: selectedAway,
+                            overrides: overrides
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        throw new Error(data.error || "Gagal menghitung.");
+                    }
+
+                    document.querySelectorAll(".probability-item").forEach(function(item) {
+
+                        const label = item.dataset.result;
+                        const value = data.probabilities[label];
+
+                        if (value === undefined) {
+                            return;
+                        }
+
+                        item.querySelector(".probability-value").textContent = `${value}%`;
+                        item.querySelector(".probability-fill").style.width = `${value}%`;
+
+                    });
+
+                    const predictionLabel = document.getElementById("prediction-label");
+
+                    if (predictionLabel) {
+                        predictionLabel.textContent = data.prediction;
+                    }
+
+                    const confidenceValue = document.getElementById("confidence-value");
+
+                    if (confidenceValue) {
+                        confidenceValue.textContent = `${data.confidence}%`;
+                    }
+
+                    const explanationList = document.getElementById("explanation-list");
+
+                    if (explanationList && Array.isArray(data.explanation)) {
+
+                        explanationList.innerHTML = data.explanation.map(function(item) {
+
+                            const sign = item.delta > 0 ? "+" : "";
+
+                            return `
+                                <div class="explain-item" data-direction="${item.direction}">
+                                    <div class="explain-info">
+                                        <span>${item.label}</span>
+                                        <strong>${sign}${item.delta} pp</strong>
+                                    </div>
+                                    <div class="explain-track">
+                                        <div class="explain-fill" style="width:${item.relative}%"></div>
+                                    </div>
+                                </div>
+                            `;
+
+                        }).join("");
+
+                    }
+
+                    if (status) {
+                        status.textContent = "Diperbarui.";
+                    }
+
+                } catch (error) {
+
+                    if (status) {
+                        status.textContent = error.message;
+                    }
+
+                } finally {
+
+                    whatIfButton.disabled = false;
+
+                }
+
+            });
+
+        }
 
 
         // Validasi pilihan tim sebelum form dikirim.
