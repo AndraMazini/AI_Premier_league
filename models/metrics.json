@@ -1,0 +1,473 @@
+{
+  "generated_at": "2026-12-05T19:25:05",
+  "dataset": {
+    "rows": 1900,
+    "train_rows": 1520,
+    "test_rows": 380,
+    "train_start": "2021-08-13",
+    "train_end": "2025-05-25",
+    "test_start": "2025-08-15",
+    "test_end": "2026-05-24",
+    "class_distribution": {
+      "H": 839,
+      "A": 607,
+      "D": 454
+    }
+  },
+  "holdout_metrics": {
+    "Logistic Regression": {
+      "accuracy": 0.39210526315789473,
+      "precision_macro": 0.3941897409639345,
+      "recall_macro": 0.3874664700688093,
+      "f1_macro": 0.38644781144781143,
+      "log_loss": 1.2075922335189349,
+      "brier": 0.7126800214876392
+    },
+    "Random Forest": {
+      "accuracy": 0.4631578947368421,
+      "precision_macro": 0.4333148763381322,
+      "recall_macro": 0.4233018443544759,
+      "f1_macro": 0.38868685871733194,
+      "log_loss": 1.0426191821730983,
+      "brier": 0.6291931780521269
+    },
+    "Hist Gradient Boosting": {
+      "accuracy": 0.4473684210526316,
+      "precision_macro": 0.3395984012181195,
+      "recall_macro": 0.3988728944869296,
+      "f1_macro": 0.34965277777777776,
+      "log_loss": 1.0748234992918653,
+      "brier": 0.6461353969817377
+    }
+  },
+  "cross_validation": {
+    "Logistic Regression": {
+      "accuracy": {
+        "mean": 0.4711462450592886,
+        "std": 0.03556433795795098
+      },
+      "precision_macro": {
+        "mean": 0.4313397455407853,
+        "std": 0.034695592714907866
+      },
+      "recall_macro": {
+        "mean": 0.42650133325961115,
+        "std": 0.03748625170709586
+      },
+      "f1_macro": {
+        "mean": 0.4222723520712526,
+        "std": 0.040118836301331826
+      },
+      "log_loss": {
+        "mean": 1.1376860979169385,
+        "std": 0.08366626168019514
+      },
+      "brier": {
+        "mean": 0.651123117697276,
+        "std": 0.04080480668299346
+      }
+    },
+    "Random Forest": {
+      "accuracy": {
+        "mean": 0.5462450592885375,
+        "std": 0.022692015959537248
+      },
+      "precision_macro": {
+        "mean": 0.49066107510277146,
+        "std": 0.02629364934825101
+      },
+      "recall_macro": {
+        "mean": 0.4828031285914326,
+        "std": 0.013906011531468506
+      },
+      "f1_macro": {
+        "mean": 0.45705244312399973,
+        "std": 0.006043255378129116
+      },
+      "log_loss": {
+        "mean": 0.9904169814159438,
+        "std": 0.023554089721184335
+      },
+      "brier": {
+        "mean": 0.59007626943349,
+        "std": 0.01642481028948225
+      }
+    },
+    "Hist Gradient Boosting": {
+      "accuracy": {
+        "mean": 0.5138339920948616,
+        "std": 0.020154227326453694
+      },
+      "precision_macro": {
+        "mean": 0.4220911019339167,
+        "std": 0.02515088084234415
+      },
+      "recall_macro": {
+        "mean": 0.43579057419943884,
+        "std": 0.011380943679070266
+      },
+      "f1_macro": {
+        "mean": 0.4074540563152209,
+        "std": 0.013854833235649098
+      },
+      "log_loss": {
+        "mean": 1.031164498250489,
+        "std": 0.026632211829747877
+      },
+      "brier": {
+        "mean": 0.6131184954566014,
+        "std": 0.015345336895986066
+      }
+    }
+  },
+  "baselines": {
+    "majority_class": {
+      "label": "H",
+      "accuracy": 0.4263157894736842
+    },
+    "always_home": {
+      "label": "H",
+      "accuracy": 0.4263157894736842
+    }
+  },
+  "best_model": "Random Forest",
+  "calibration": {
+    "applied": false,
+    "raw_log_loss": 1.0426191821730983,
+    "calibrated_log_loss": 1.0431735421912325
+  },
+  "top_features": [
+    {
+      "feature": "elo_diff",
+      "importance": 0.024802418381715496
+    },
+    {
+      "feature": "away_sos_5",
+      "importance": 0.015562960142095706
+    },
+    {
+      "feature": "home_conversion_5",
+      "importance": 0.012501062801884
+    },
+    {
+      "feature": "home_shots_5",
+      "importance": 0.009673530662572405
+    },
+    {
+      "feature": "h2h_avg_gd",
+      "importance": 0.009327149418720126
+    },
+    {
+      "feature": "home_form_pts_10",
+      "importance": 0.008672574797142008
+    },
+    {
+      "feature": "home_home_pts_5",
+      "importance": 0.00820766955435781
+    },
+    {
+      "feature": "away_matches_played",
+      "importance": 0.006517276138283223
+    },
+    {
+      "feature": "home_sos_5",
+      "importance": 0.006495072637177524
+    },
+    {
+      "feature": "home_form_pts_5",
+      "importance": 0.006384640722281043
+    },
+    {
+      "feature": "home_elo",
+      "importance": 0.006292686063909337
+    },
+    {
+      "feature": "away_rest_days",
+      "importance": 0.005926652509695174
+    },
+    {
+      "feature": "home_xg_5",
+      "importance": 0.005590448926781189
+    },
+    {
+      "feature": "away_home_pts_5",
+      "importance": 0.005333549521841297
+    },
+    {
+      "feature": "away_away_pts_5",
+      "importance": 0.005221781972957839
+    }
+  ],
+  "feature_count": 51,
+  "odds_experiment": {
+    "generated_at": "2026-12-05T19:25:30",
+    "odds_features": [
+      "market_prob_home",
+      "market_prob_draw",
+      "market_prob_away",
+      "market_margin"
+    ],
+    "feature_count_with_odds": 55,
+    "odds_coverage": {
+      "matches_with_odds": 1900,
+      "total_matches": 1900,
+      "holdout_with_odds": 380,
+      "holdout_total": 380
+    },
+    "market_baseline_holdout": {
+      "accuracy": 0.49473684210526314,
+      "precision_macro": 0.32173733439556224,
+      "recall_macro": 0.44054580896686163,
+      "f1_macro": 0.371356406580654,
+      "log_loss": 1.0117668726695337,
+      "brier": 0.6077370146246498
+    },
+    "market_baseline_coverage": 1.0,
+    "naive_baseline_holdout": {
+      "accuracy": 0.4263157894736842,
+      "precision_macro": 0.14210526315789473,
+      "recall_macro": 0.3333333333333333,
+      "f1_macro": 0.1992619926199262,
+      "log_loss": 7.9257422674617155,
+      "brier": 1.1473649789602525,
+      "label": "H"
+    },
+    "with_odds_holdout": {
+      "Logistic Regression": {
+        "accuracy": 0.3394736842105263,
+        "precision_macro": 0.4137178547431433,
+        "recall_macro": 0.3705723829992836,
+        "f1_macro": 0.31563346883468835,
+        "log_loss": 1.4271738185215326,
+        "brier": 0.810626800487998
+      },
+      "Random Forest": {
+        "accuracy": 0.45789473684210524,
+        "precision_macro": 0.38021856252079383,
+        "recall_macro": 0.4174767997867413,
+        "f1_macro": 0.37628194850614816,
+        "log_loss": 1.0381336182714305,
+        "brier": 0.6270967160017532
+      },
+      "Hist Gradient Boosting": {
+        "accuracy": 0.4710526315789474,
+        "precision_macro": 0.37734487734487737,
+        "recall_macro": 0.42577389580313557,
+        "f1_macro": 0.3639417754540572,
+        "log_loss": 1.066741695248449,
+        "brier": 0.6407223928138631
+      }
+    },
+    "with_odds_cross_validation": {
+      "Logistic Regression": {
+        "accuracy": {
+          "mean": 0.4782608695652174,
+          "std": 0.02046194324987319
+        },
+        "precision_macro": {
+          "mean": 0.4411782823940273,
+          "std": 0.01853528691698739
+        },
+        "recall_macro": {
+          "mean": 0.43670589408695487,
+          "std": 0.023591085667305507
+        },
+        "f1_macro": {
+          "mean": 0.43282449217728036,
+          "std": 0.023387421617613327
+        },
+        "log_loss": {
+          "mean": 1.132082890876487,
+          "std": 0.07715517068092255
+        },
+        "brier": {
+          "mean": 0.6507778998353052,
+          "std": 0.041199101387351264
+        }
+      },
+      "Random Forest": {
+        "accuracy": {
+          "mean": 0.5509881422924902,
+          "std": 0.02640836851935188
+        },
+        "precision_macro": {
+          "mean": 0.48888077105654626,
+          "std": 0.031940987723423034
+        },
+        "recall_macro": {
+          "mean": 0.4853227790832582,
+          "std": 0.0204041696934522
+        },
+        "f1_macro": {
+          "mean": 0.4628189052489975,
+          "std": 0.012881205989782242
+        },
+        "log_loss": {
+          "mean": 0.9733745942726051,
+          "std": 0.019867103742805554
+        },
+        "brier": {
+          "mean": 0.5782844241980414,
+          "std": 0.014493502269365613
+        }
+      },
+      "Hist Gradient Boosting": {
+        "accuracy": {
+          "mean": 0.5470355731225297,
+          "std": 0.017427199751026575
+        },
+        "precision_macro": {
+          "mean": 0.4737728650816928,
+          "std": 0.019790111278879065
+        },
+        "recall_macro": {
+          "mean": 0.4693038463347385,
+          "std": 0.020468428263213503
+        },
+        "f1_macro": {
+          "mean": 0.4459609515877294,
+          "std": 0.026736834356342592
+        },
+        "log_loss": {
+          "mean": 0.9882475892852458,
+          "std": 0.028212008085924042
+        },
+        "brier": {
+          "mean": 0.5845601582277158,
+          "std": 0.018051602232211517
+        }
+      }
+    },
+    "best_model_with_odds": "Random Forest",
+    "top_features_with_odds": [
+      {
+        "feature": "away_elo",
+        "importance": 0.025335259698945144
+      },
+      {
+        "feature": "away_fouls_5",
+        "importance": 0.023738044124578195
+      },
+      {
+        "feature": "home_home_pts_5",
+        "importance": 0.0212266604987963
+      },
+      {
+        "feature": "home_form_pts_3",
+        "importance": 0.019728659051960074
+      },
+      {
+        "feature": "away_ppg",
+        "importance": 0.019645406082157223
+      },
+      {
+        "feature": "away_sos_5",
+        "importance": 0.01821311718923301
+      },
+      {
+        "feature": "home_conversion_5",
+        "importance": 0.01776678851997564
+      },
+      {
+        "feature": "away_form_pts_10",
+        "importance": 0.016430240158728116
+      },
+      {
+        "feature": "home_form_pts_10",
+        "importance": 0.016051583107925083
+      },
+      {
+        "feature": "home_cards_5",
+        "importance": 0.015381383050329722
+      },
+      {
+        "feature": "away_home_pts_5",
+        "importance": 0.015210442273989155
+      },
+      {
+        "feature": "h2h_home_win_rate",
+        "importance": 0.0145345830272823
+      },
+      {
+        "feature": "away_ga_5",
+        "importance": 0.014372941940262984
+      },
+      {
+        "feature": "market_prob_draw",
+        "importance": 0.01280931910376788
+      },
+      {
+        "feature": "HomeTeam",
+        "importance": 0.01216076465294783
+      }
+    ],
+    "comparison": [
+      {
+        "Model": "Baseline naif (H)",
+        "Accuracy": 0.4263157894736842,
+        "Precision": 0.14210526315789473,
+        "Recall": 0.3333333333333333,
+        "F1-Score": 0.1992619926199262,
+        "LogLoss": 7.9257422674617155,
+        "Brier": 1.1473649789602525,
+        "CV_F1_Mean": null,
+        "CV_F1_Std": null
+      },
+      {
+        "Model": "Pasar (Avg closing)",
+        "Accuracy": 0.49473684210526314,
+        "Precision": 0.32173733439556224,
+        "Recall": 0.44054580896686163,
+        "F1-Score": 0.371356406580654,
+        "LogLoss": 1.0117668726695337,
+        "Brier": 0.6077370146246498,
+        "CV_F1_Mean": null,
+        "CV_F1_Std": null
+      },
+      {
+        "Model": "Random Forest (tanpa odds)",
+        "Accuracy": 0.4631578947368421,
+        "Precision": 0.4333148763381322,
+        "Recall": 0.4233018443544759,
+        "F1-Score": 0.38868685871733194,
+        "LogLoss": 1.0426191821730983,
+        "Brier": 0.6291931780521269,
+        "CV_F1_Mean": null,
+        "CV_F1_Std": null
+      },
+      {
+        "Model": "Logistic Regression + odds",
+        "Accuracy": 0.3394736842105263,
+        "Precision": 0.4137178547431433,
+        "Recall": 0.3705723829992836,
+        "F1-Score": 0.31563346883468835,
+        "LogLoss": 1.4271738185215326,
+        "Brier": 0.810626800487998,
+        "CV_F1_Mean": 0.43282449217728036,
+        "CV_F1_Std": 0.023387421617613327
+      },
+      {
+        "Model": "Random Forest + odds",
+        "Accuracy": 0.45789473684210524,
+        "Precision": 0.38021856252079383,
+        "Recall": 0.4174767997867413,
+        "F1-Score": 0.37628194850614816,
+        "LogLoss": 1.0381336182714305,
+        "Brier": 0.6270967160017532,
+        "CV_F1_Mean": 0.4628189052489975,
+        "CV_F1_Std": 0.012881205989782242
+      },
+      {
+        "Model": "Hist Gradient Boosting + odds",
+        "Accuracy": 0.4710526315789474,
+        "Precision": 0.37734487734487737,
+        "Recall": 0.42577389580313557,
+        "F1-Score": 0.3639417754540572,
+        "LogLoss": 1.066741695248449,
+        "Brier": 0.6407223928138631,
+        "CV_F1_Mean": 0.4459609515877294,
+        "CV_F1_Std": 0.026736834356342592
+      }
+    ]
+  }
+}

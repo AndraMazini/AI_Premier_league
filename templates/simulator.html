@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foot Predict AI | Simulator Musim</title>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+        :root {
+            --background: #0b291e;
+            --surface: #103729;
+            --surface-light: #164332;
+            --surface-dark: #071b14;
+            --border: rgba(255,255,255,.12);
+            --text: #f5f3e9;
+            --muted: #a5b9aa;
+            --orange: #ffb323;
+            --green: #a9ed4b;
+            --red: #ff9b7a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: min(100% - 40px, 1180px);
+            margin: auto;
+        }
+
+        .navbar {
+            height: 70px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(11,41,30,.95);
+            backdrop-filter: blur(12px);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--orange);
+            color: var(--background);
+            font-size: 18px;
+        }
+
+        .brand span {
+            color: var(--orange);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 600;
+            transition: .2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--orange);
+        }
+
+        .hero {
+            padding: 55px 0 30px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            border: 1px solid rgba(255,179,35,.5);
+            color: var(--orange);
+            padding: 7px 12px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-family: 'DM Mono', monospace;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 4.5vw, 54px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+            font-weight: 900;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 span {
+            color: var(--orange);
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            max-width: 720px;
+        }
+
+        .sim-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 14px;
+            align-items: end;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 22px;
+            margin: 26px 0 32px;
+        }
+
+        .sim-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 11px;
+            color: var(--green);
+            font-weight: 800;
+        }
+
+        .sim-field select,
+        .sim-field input {
+            padding: 12px;
+            background: var(--surface-dark);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .sim-field select:focus,
+        .sim-field input:focus {
+            border-color: var(--orange);
+        }
+
+        .sim-button {
+            padding: 13px 22px;
+            border: none;
+            border-radius: 8px;
+            background: var(--orange);
+            color: var(--surface-dark);
+            font-family: inherit;
+            font-weight: 900;
+            font-size: 12px;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .sim-button:hover {
+            background: #ffd06a;
+        }
+
+        .sim-button:disabled {
+            opacity: .6;
+            cursor: wait;
+        }
+
+        .error-box {
+            background: rgba(255,80,80,.1);
+            border: 1px solid rgba(255,80,80,.3);
+            border-radius: 10px;
+            padding: 15px;
+            color: #ffaaaa;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .summary-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+        }
+
+        .summary-card.highlight {
+            background: var(--orange);
+            color: var(--surface-dark);
+            border-color: var(--orange);
+        }
+
+        .summary-card .label {
+            font-size: 10px;
+            color: var(--muted);
+            margin-bottom: 9px;
+        }
+
+        .summary-card.highlight .label {
+            color: #62430b;
+        }
+
+        .summary-card h3 {
+            font-size: 22px;
+            font-weight: 900;
+            letter-spacing: -.5px;
+        }
+
+        .summary-card p {
+            font-family: 'DM Mono', monospace;
+            font-size: 9px;
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .summary-card.highlight p {
+            color: #62430b;
+        }
+
+        .table-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+        }
+
+        thead th {
+            text-align: left;
+            font-size: 9px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+            padding: 10px 8px;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 11px 8px;
+            border-bottom: 1px solid rgba(255,255,255,.06);
+            vertical-align: middle;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr.top4 td:first-child {
+            border-left: 3px solid var(--green);
+        }
+
+        tbody tr.relegation td:first-child {
+            border-left: 3px solid var(--red);
+        }
+
+        .team-name {
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .prob-cell {
+            min-width: 110px;
+        }
+
+        .prob-cell span {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+        }
+
+        .mini-track {
+            height: 5px;
+            background: rgba(255,255,255,.08);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 5px;
+        }
+
+        .mini-fill {
+            height: 100%;
+            border-radius: 20px;
+        }
+
+        .mini-fill.green {
+            background: linear-gradient(90deg, #75b92c, #b5f45c);
+        }
+
+        .mini-fill.orange {
+            background: linear-gradient(90deg, #d98f0f, #ffcf6a);
+        }
+
+        .mini-fill.red {
+            background: linear-gradient(90deg, #b0472c, #ff9b7a);
+        }
+
+        .actual {
+            font-family: 'DM Mono', monospace;
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .note {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.8;
+            margin-top: 18px;
+        }
+
+        .empty-result {
+            background: var(--surface);
+            border: 1px dashed rgba(255,255,255,.22);
+            border-radius: 13px;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .empty-result h3 {
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+
+        .empty-result p {
+            color: var(--muted);
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            margin-top: 60px;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 10px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 760px) {
+            .sim-form {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="brand">
+                <div class="brand-icon">⚽</div>
+                Foot Predict <span>AI</span>
+            </div>
+            <div class="nav-links">
+                <a href="/">Dashboard</a>
+                <a href="/simulator" class="active">Simulator</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <div class="hero-tag">MONTE CARLO SEASON SIMULATOR</div>
+            <h1>Simulasikan <span>sisa musim</span>.</h1>
+            <p>
+                Model memprediksi setiap pertandingan tersisa, lalu hasil dan skor
+                disampling ribuan kali untuk memproyeksikan peluang juara, top-4,
+                degradasi, dan tabel akhir. Proyeksi dibandingkan dengan tabel
+                asli sebagai validasi.
+            </p>
+        </section>
+
+        <form method="POST" action="/simulator" class="sim-form" id="sim-form">
+            <label class="sim-field">
+                MUSIM
+                <select name="season">
+                    {% for season in seasons %}
+                    <option value="{{ season }}" {% if season == selected_season %}selected{% endif %}>
+                        {{ season|season_label }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </label>
+
+            <label class="sim-field">
+                TANGGAL CUTOFF
+                <input
+                    type="date"
+                    name="cutoff"
+                    value="{{ cutoff }}"
+                    min="{{ min_date }}"
+                    max="{{ max_date }}"
+                >
+            </label>
+
+            <button type="submit" class="sim-button" id="sim-button">
+                Jalankan Simulasi
+            </button>
+        </form>
+
+        {% if error %}
+        <div class="error-box">⚠ {{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="label">Simulasi</div>
+                <h3>{{ "{:,}".format(result.simulations).replace(",", ".") }}</h3>
+                <p>Monte Carlo run</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="label">Laga tersisa</div>
+                <h3>{{ result.remaining_matches }}</h3>
+                <p>Setelah {{ result.cutoff_date }}</p>
+            </div>
+
+            <div class="summary-card highlight">
+                <div class="label">Juara proyeksi</div>
+                <h3 style="font-size:17px;">{{ result.validation.projected_champion }}</h3>
+                <p>Aktual: {{ result.validation.actual_champion }}</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="label">Akurasi proyeksi</div>
+                <h3>{{ "%.2f"|format(result.validation.rank_correlation) }}</h3>
+                <p>Korelasi ranking (Spearman)</p>
+            </div>
+        </div>
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="label">Juara benar?</div>
+                <h3>{{ "Ya" if result.validation.champion_hit else "Tidak" }}</h3>
+                <p>Proyeksi vs aktual</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="label">Top-4 overlap</div>
+                <h3>{{ result.validation.top4_overlap }}/4</h3>
+                <p>Tim yang sama dengan aktual</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="label">MAE poin</div>
+                <h3>{{ "%.1f"|format(result.validation.points_mae) }}</h3>
+                <p>Rata-rata selisih poin</p>
+            </div>
+
+            <div class="summary-card">
+                <div class="label">Cutoff</div>
+                <h3 style="font-size:15px;">{{ result.cutoff_date }}</h3>
+                <p>{{ result.season|season_label }}</p>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Tim</th>
+                        <th>Juara</th>
+                        <th>Top-4</th>
+                        <th>Degradasi</th>
+                        <th>Eksp. Poin</th>
+                        <th>Eksp. Posisi</th>
+                        <th>Aktual</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in result.teams %}
+                    <tr class="{% if row.expected_position <= 4 %}top4{% elif row.expected_position >= 18 %}relegation{% endif %}">
+                        <td class="actual">{{ loop.index }}</td>
+                        <td class="team-name">{{ row.team }}</td>
+                        <td class="prob-cell">
+                            <span>{{ row.title_prob }}%</span>
+                            <div class="mini-track">
+                                <div class="mini-fill green" style="width:{{ row.title_prob }}%"></div>
+                            </div>
+                        </td>
+                        <td class="prob-cell">
+                            <span>{{ row.top4_prob }}%</span>
+                            <div class="mini-track">
+                                <div class="mini-fill orange" style="width:{{ row.top4_prob }}%"></div>
+                            </div>
+                        </td>
+                        <td class="prob-cell">
+                            <span>{{ row.relegation_prob }}%</span>
+                            <div class="mini-track">
+                                <div class="mini-fill red" style="width:{{ row.relegation_prob }}%"></div>
+                            </div>
+                        </td>
+                        <td class="actual">{{ row.expected_points }}</td>
+                        <td class="actual">{{ row.expected_position }}</td>
+                        <td class="actual">
+                            #{{ row.actual_position }} ({{ row.actual_points }} pts)
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <p class="note">
+            Asumsi metodologis: kekuatan tim (Elo, form, statistik) dibekukan pada
+            tanggal cutoff; skor disampling dari distribusi empiris per hasil; dan
+            hasil bergantung pada {{ "{:,}".format(result.simulations).replace(",", ".") }}
+            simulasi Monte Carlo. Proyeksi bukan jaminan hasil.
+        </p>
+
+        {% elif not error %}
+
+        <div class="empty-result">
+            <h3>Belum ada simulasi</h3>
+            <p>
+                Pilih musim dan tanggal cutoff, lalu tekan Jalankan Simulasi untuk
+                melihat proyeksi tabel akhir.
+            </p>
+        </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>
+                Foot Predict AI — Monte Carlo Season Simulator<br>
+                Powered by Machine Learning | 2026
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("sim-form").addEventListener("submit", function() {
+            const button = document.getElementById("sim-button");
+            button.innerHTML = "⏳ Menghitung...";
+            button.disabled = true;
+        });
+    </script>
+
+</body>
+</html>
